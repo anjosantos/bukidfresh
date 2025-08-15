@@ -1,0 +1,44 @@
+[[source]]
+name = "pypi"
+url = "https://pypi.org/simple"
+verify_ssl = true
+
+[dev-packages]
+ipython = "*"
+flake8 = "*"
+rope = "*"
+awscli = "*"
+autopep8 = "*"
+pep8 = "*"
+
+[packages]
+django = "*"
+django-crispy-forms = "*"
+django-hashid-field = "*"
+django-phone-field = "*"
+python-decouple = "*"
+dj-database-url = "*"
+django-storages = "*"
+boto3 = "*"
+gunicorn = "*"
+djangorestframework = "*"
+django-rest-auth = "*"
+django-allauth = "*"
+django-cors-headers = "*"
+django-versatileimagefield = "*"
+django-extensions = "*"
+django-ses = "==2.0.0"
+libsass = "*"
+django-sass-processor = "*"
+django-compressor = "*"
+django-bouncy = "*"
+"django-constance[database]" = "==2.6.0"
+django-nested-admin = "*"
+django-admin-shortcuts = "*"
+xhtml2pdf = "*"
+
+[requires]
+python_version = "3.6"
+
+[pipenv]
+allow_prereleases = true

@@ -1,0 +1,194 @@
+{% load static %}
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+
+<head>
+    <!-- <meta charset="utf-8" /> -->
+    <meta http-equiv="Content-Type" content="text/html" charset=utf-8>
+    <title>Sales Invoice {{ id }}</title>
+    <style type="text/css">
+        @font-face {
+            font-family: "Roboto";
+            src: url("https://{{ request.META.HTTP_HOST }}{% static 'core/fonts/Roboto-Medium.ttf' %}")
+        }
+
+        body {
+            font-weight: 200;
+            font-size: 12px;
+        }
+
+        .header {
+            /* font-size: 20px;
+                font-weight: 100;
+                text-align: center;
+                color: #007cae; */
+        }
+
+        .title {
+            /* font-size: 16px;
+                font-weight: 100; */
+            /* text-align: right;*/
+            padding: 2px 20px 0px 0px;
+        }
+
+        .title_id {
+            /* font-size: 16px;
+                font-weight: 100; */
+            text-align: right;
+            padding: 10px 5px 0px 0px;
+        }
+
+        .title span {
+            color: #007cae;
+        }
+
+        .details {
+            /* padding: 10px 20px 0px 0px; */
+            text-align: left !important;
+            /*margin-left: 40%;*/
+        }
+
+        .hrItem {
+            border: none;
+            height: 1px;
+            /* Set the hr color */
+            color: #333;
+            /* old IE */
+            background-color: #fff;
+            /* Modern Browsers */
+        }
+
+        .items
+        {
+            border: 1px solid black;
+            padding: 10px 20px 0px 0px;
+        }
+
+        table.headt, tr.headt, td.headt {
+            /* border: 1px solid black; */
+            border-collapse: collapse;
+            padding-bottom: -3px;
+        }
+
+        table.itemt, tr.itemt, td.itemt {
+            border: 1px solid black;
+            padding: 5px 3px 0px 1px;
+            text-align: center;
+        }
+
+        th.itemt{
+            border: 1px solid black;
+            padding: 5px 1px 0px 1px;
+            text-align: center;
+            font-weight: bold;
+        }
+        .price {
+            font-family: 'Roboto', sans-serif;
+        }
+
+    </style>
+</head>
+
+<body>
+    <div class='wrapper'>
+        <div class='header'>
+
+            <p class='title'>
+                <b>BUKIDFRESH INC.</b><br>
+                PhilCox Building, 4F, 172 Salcedo,<br>
+                Legazpi Village, Makati, 1229 <br>
+                0927-818-5794<br><br>
+                <img src="https://{{ request.META.HTTP_HOST }}{% static 'core/img/pdf_logo.jpg' %}"
+                    style="width: 85px; height: 110px;" align="right" />
+            </p>
+
+            <p class="title_id">
+                <b>ID: {{ invoice_id }}</b><br>
+                <center>
+                    <b style="font-size: 16px;">SALES INVOICE</b>
+                </center>
+            </p>
+        </div>
+        <br>
+        <div>
+            <div>
+                <table class="headt">
+                    <tr>
+                        <td width="8%" style="padding-right: -15px;"><p>Sold To:</p></td>
+                        <td width="64%"style="border-bottom: 1px solid black;">{{ name }}</td>
+                        <td width="13%" style="padding-left:4px;">Delivery Date:</td>
+                        <td width="20%"style="border-bottom: 1px solid black;">{{ date }}</td>
+                    </tr>
+                    <tr style="padding-top:3px;">
+                        <td><p>Address:</p></td>
+                        <td  style="border-bottom: 1px solid black;">{{ address }}</td>
+                        <td style="padding-left:4px;">Terms:</td>
+                        <td  style="border-bottom: 1px solid black;">{{ terms }}</td>
+                    </tr>
+                </table>
+                <!-- <hr class='hrItem' /> -->
+                <br><br>
+                <table class="itemt">
+                    <tbody>
+                        <tr>
+                            <td width="40%" align="center"><b>SKU</b></tdwidth="61%">
+                            <td width="10%"align="center"><b>Quantity</b></td>
+                            <td width="10%"align="center"><b>Unit</b></td>
+                            <td width="20%"align="center"><b>Unit Price (PHP / KG)</b></td>
+                            <td width="20%"align="center"><b>Amount</b></td>
+                        </tr>
+                        {% for order in orders %}
+                        <tr>
+                            <td>{{ order.product }} </td>
+                            {% if order.is_set == True %}
+                                <td>{{ order.adj_quantity }}</td>
+                                <td>Basket</td>
+                                <td class="price" align="right">₱ {{ order.product_price }}</td>
+                            {% endif %}
+                            {%  if order.is_set == False %}
+                            <td>{{ order.weight_in_kg }}</td>
+                            <td>KG</td>
+                                {% if order.special_price != 0 %}
+                                <td class="price" align="right">₱ {{ order.special_price }}</td>
+                                {% else %}
+                                <td class="price" align="right">₱ {{ order.price_per_kg }}</td>
+                                {% endif %}
+                            {% endif %}
+                            <td class="price" align="right">₱ {{ order.fin_total_price }}</td">
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                <table class="itemt">
+                        <tr>
+                            <td colspan="4" align="right"><B>SUBTOTAL</B></td>
+                            <td class="price" align="right">₱ {{ subtotal }}</td>
+                        </tr>
+                        <tr>
+                            <td colspan="4" align="right"><b>( {{ bayong }} ) BAYONG FEE</b></td>
+                            <td class="price" align="right">₱ {{ bayong_fee }}</td>
+                        </tr>
+                        <tr>
+                            <td colspan="4" align="right"><b>SHIPPING FEE</b></td>
+                            <td class="price" align="right">₱ {{ ship_fee }}</td>
+                        </tr>
+                        <tr>
+                            <td colspan="4" align="right"><b>LESS: DISCOUNT</b></td>
+                            {% if disc_fee > 0 %}
+                                <td class="price" align="right">- ₱ {{ disc_fee }}</td>
+                            {% else %}
+                                <td class="price" align="right">₱ {{ disc_fee }}</td>
+                            {% endif %}
+
+                        </tr>
+                        <tr>
+                            <td colspan="4" align="right"><b>TOTAL</b></td>
+                            <td class="price" align="right">₱ {{ total }}</td>
+                        </tr>
+                </table>
+            </div>
+
+        </div>
+</body>
+
+</html>

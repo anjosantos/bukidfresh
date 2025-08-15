@@ -1,0 +1,158 @@
+  <!DOCTYPE html>
+<html>
+  <head>
+    <style>
+      table.summary {
+        border-collapse: collapse;
+        width: 100%;
+      }
+
+      table.summary th,
+      table.summary td {
+        padding: 8px;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+      }
+      tr.space td {
+        padding: 20px;
+      }
+      a,
+      p,
+      s,
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6,
+      u,
+      b,
+      td,
+      th {
+        color: black !important;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Thank for ordering at BukidFresh!</h2>
+    <h3><u>Order Number: {{ order.id }}</u></h3>
+    <p>Hi {{ order.buyer.user.first_name }},</p>
+    <p>
+      We have received your order and we will be sending you a final invoice on the 
+      delivery day as mentioned below, to account for the actual weight of our farmers harvest.
+      If any details within your order are incorrect,
+      please send us an email at <a href="mailto:orders@bukidfresh.com" className="text-primary-dark">orders@bukidfresh.com.</a>
+    </p>
+    <br>
+    <h2>ORDER SUMMARY</h2>
+    <table>
+      <tr>
+        <td><b>Delivery Option:</b></td>
+        <td>{{ order.delivery.name }}</td>
+      </tr>
+      {% if order.delivery.name == "Delivery" %}
+      <tr>
+        <td><b>Address:</b></td>
+        <td>{{ address }}</td>
+      </tr>
+      {% elif order.delivery.name == "Pickup" %}
+      <tr>
+        <td><b>Pickup Point:</b></td>
+        <td>{{ order.pickuppoint.name }}</td>
+      </tr>
+      {% endif %}
+      <tr>
+        <td><b>Payment Option:</b></td>
+        <td>{{ order.payment_option.name }}</td>
+      </tr>
+      <tr>
+        <td><b>Date Ordered:</b></td>
+        <td>{{ order.created|date:"M d, Y" }}</td>
+      </tr>
+      <tr>
+        <td><b>Delivery Date:</b></td>
+        <td>{{ order.order_period.delivery_date|date:"M d, Y" }}</td>
+      </tr>
+    </table>
+    <br>
+    <h2>WHAT YOU ORDERED:</h2>
+    <table class="summary">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Product Price</th>
+          <th>Number of Items</th>
+          <th>Subtotal Weight</th>
+          <th>Subtotal</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for orderline in order.orderlines.all %}
+        <tr>
+          <td>{{ orderline.product.name }}</td>
+          <td>
+            ₱{% widthratio orderline.line_total_price orderline.quantity 1 %}/{% widthratio orderline.line_weight orderline.quantity 1 %}g
+          </td>
+          <td>{{ orderline.quantity }}</td>
+          <td>{{ orderline.line_weight }}g</td>
+          <td>₱{{ orderline.line_total_price }}</td>
+        </tr>
+        {% endfor %}
+        <tr>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td>
+            <h3>Subtotal</h3>
+          </td>
+          <td>
+            <h3>₱{{ subtotal }}</h3>
+          </td>
+        </tr>
+        <tr class="space">
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+        {% if order.discount_price > 0 %}
+        <tr>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td>Discount</td>
+          <td><s>₱{{ order.discount_price }}</s></td>
+        </tr>
+        {% endif %}
+        <tr>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td>Bayong Cost</td>
+          <td>₱{{ order.bayong_fee }}</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td>Shipping Total</td>
+          <td>₱{{ order.delivery_fee }}</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td>
+            <h2>Order Total</h2>
+          </td>
+          <td>
+            <h2>
+              ₱{{ final_total }}
+            </h2>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </body>
+</html>

@@ -1,0 +1,129 @@
+{% extends 'admin/base.html' %}
+{% block content %}
+<style type="text/css">
+    tr:nth-child(even) {
+      background-color: #f2f2f2;
+    }
+    .zui-table {
+    border: solid 1px #DDEEEE;
+    border-collapse: collapse;
+    border-spacing: 0;
+    font: normal 13px Arial, sans-serif;
+    }
+    .zui-table thead th {
+        background-color: #DDEFEF;
+        border: solid 1px #DDEEEE;
+        color: #336B6B;
+        padding: 10px;
+        text-align: left;
+        text-shadow: 1px 1px 1px #fff;
+    }
+    
+    .zui-table tbody td {
+        border: solid 1px #DDEEEE;
+        color: #333;
+        padding: 10px;
+        text-shadow: 1px 1px 1px #fff;
+    }
+
+    #table2 {
+        background-color: #bcd4d4;
+        border: solid 1px #DDEFEF;
+        color: #040808;
+        padding: 10px;
+        text-align: left;
+        text-shadow: 1px 1px 1px #fff;
+    }
+</style>
+
+    <div>
+        <form id="selectProduct" role="search" method="get" action="{% url 'productList_r' %}">
+            <label for="period">Delivery Date:</label>
+            <input list="periods" name="period" id="period">
+            <datalist id="periods">
+                <option value="*">
+                {% for period in periods %}
+                <option value="{{ period.delivery_date }}" >
+                {% endfor %}
+            </datalist>
+            &nbsp; &nbsp; &nbsp;
+            <label for="product">Product:</label>
+            <input list="products" name="product" id="product">
+            <datalist id="products">
+                <option value="*">
+                {% for product in products %}
+                    <option value="{{ product.name }}">
+                {% endfor %}
+            </datalist>
+            &nbsp; &nbsp; &nbsp;
+            <input type="submit" value="Go">
+        </form> 
+        <form id="changePrice" method="get" action="{% url 'productList_r' %}">
+            {% if outproducts %}
+                <br>
+                <label for="price">Price change:</label>
+                <input type="text" name="price" id="price" style="width: 100px;">
+                <input type="hidden" name="item" id="item" value="{{ item }}">
+                &nbsp; &nbsp; &nbsp;
+                <input type="submit" value="Update" name="updatePrice">
+            {% endif %}
+    </div>
+    <br>
+    <hr style="background: #C0C0C0; height: 3px;"><br>
+    <div>
+        {% if outproducts %}
+            {% for outperiod in outperiods %}
+            <H3>{{ outperiod.delivery_date|date:'F d, Y' }}</H3>
+            <hr><br>
+            <table class="zui-table" width="100%">
+                <thead>
+                    <tr>
+                        <th width="1%"></th>
+                        <th width="10%">Product</th>
+                        <th width="1%">Packed</th>
+                        <th width="5%">Initial Qty</th>
+                        <th width="8%">Initial Weight</th>
+                        <th width="5%">Adjusted Qty</th>
+                        <th width="8%">Adjusted Weight</th>
+                        <th width="5%">Price</th>
+                        <th width="8%">Special Price</th>
+                        <th id="table2" width="20%">Buyer</th>
+                        <th id="table2" width="20%">Email</th>
+                        <th id="table2" width="20%">Mobile</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for outproduct in outproducts %}
+                        {% if outproduct.order.order_period.delivery_date == outperiod.delivery_date %}
+                        <tr class="form-row row1 has_original">
+                            <td align="center"><input type="checkbox" name="seltab" value="{{ outproduct.order.id }}"></td>
+                            <td align="left">{{ outproduct.product }}</td>
+                            {% if outproduct.packed == True %}
+                                <td align="left"><input type="checkbox" disabled checked></td>
+                            {% endif %}
+                            {% if outproduct.packed == False %}
+                                <td align="left"><input type="checkbox" disabled></td>
+                            {% endif %}
+                            <td align="left">{{ outproduct.quantity}}</td>
+                            <td align="left">{{ outproduct.line_weight}}</td>
+                            <td align="left">{{ outproduct.adj_quantity}}</td>
+                            <td align="left">{{ outproduct.adj_weight}}</td>
+                            <td align="left">{{ outproduct.product_price}}</td>
+                            <td align="left">{{ outproduct.special_price}}</td>
+                            <td align="left">{{ outproduct.order.buyer}}</td>
+                            <td align="left">{{ outproduct.order.email}}</td>
+                            <td align="left">{{ outproduct.order.mobile}}</td>
+                        </tr> 
+                        {% endif %}
+                    {% endfor %}
+                </tbody>
+            </table> 
+            <br><br>
+            {% endfor %}
+        {% elif update == True %}
+        <span>Changes saved!</span>
+        {% endif %}
+        </form>
+    </div>
+
+{% endblock %}

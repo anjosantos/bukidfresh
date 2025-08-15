@@ -1,0 +1,7 @@
+{% extends 'admin/change_list.html' %}
+
+{% block object-tools %}
+    {{ block.super }}
+    <button onclick="window.location.href='import-vouchers-csv/'" class="button">Import Vouchers</a></button>
+    <br /><br />
+{% endblock %}

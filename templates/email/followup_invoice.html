@@ -1,0 +1,120 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+  <head>
+    <style>
+      table.summary {
+        border-collapse: collapse;
+        width: 50%;
+      }
+
+      table.summary th,
+      table.summary td {
+        padding: 8px;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+      }
+      tr.space td {
+        padding: 20px;
+      }
+      a,
+      p,
+      s,
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6,
+      u,
+      b,
+      td,
+      th {
+        color: black !important;
+      }
+    </style>
+    <!-- <style>
+      p,
+      s,
+      u,
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6,
+      u,
+      b,
+      td,
+      th {
+        color: black !important;
+      }
+      p.nomargin {
+        margin: 0 !important;
+      }
+    </style> -->
+  </head>
+  <body>
+    <p>Hi {{ details.user.first_name }},</p>
+    <p>
+      We hope you're staying healthy and well despite these challenging times. 
+      We wish that our fresh produce nourished you and helped you maintain your wellbeing. 
+    </p>
+    <p>
+      May we just call your attention to a review which shows that you seemed to have overlooked the settlement of the following invoices.
+      Please see below table for the breakdown of your unsettled orders.
+    </p>
+    <table class="summary">
+      <thead>
+        <tr>
+          <th>Order #</th>
+          <th>Delivery Date</th>
+          <th>Payable Amount</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for orders in orders %}
+        <tr>
+          <td>{{ orders.id }}</td>
+          <td>{{ orders.order_period.delivery_date|date:"M d, Y"}}</td>
+          <td>₱{{ orders.final_total_amount }}</td>
+        </tr>
+        {% endfor %}
+        <tr>
+          <td></td>
+          <td>
+            <h3>Total Payable Amount</h3>
+          </td>
+          <td>
+            <h3>₱{{ total }}</h3>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <br>
+    <p>
+      Attached also are the previous invoices for your easy reference.
+      Hope you could settle the total payable amount of PHP {{ total }} , as noted in the table above.
+      You may send your payment through our bank details below. 
+      
+    </p>
+    <br>
+    <u>BPI Savings Account</u>
+    <br />
+    <p class="nomargin">Aaron Franz L. David</p>
+    <p class="nomargin">2999-1899-22</p>
+    <br />
+    <img src="{{ request.scheme }}://{{ request.META.HTTP_HOST }}{% static 'core/img/bpi_qr.jpg' %}" />
+    <br />
+    <p>
+      However, if already settled on your end, kindly send proof of payment to orders@bukidfresh.com with the subject of 
+      "BukidFresh Settlement for RFP of Customer ID# {{ cust_id }}"
+    </p>
+    Thank you very much for your attention! Take care!
+    <br />
+    <br />
+    Best Regards,
+    <br />
+    BukidFresh Team
+  </body>
+</html>

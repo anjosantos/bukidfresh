@@ -1,0 +1,100 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+  <head>
+    <style>
+      p,
+      s,
+      u,
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6,
+      u,
+      b,
+      td,
+      th {
+        color: black !important;
+      }
+      p.nomargin {
+        margin: 0 !important;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Thank for ordering at BukidFresh!</h2>
+    <h3><u>Order Number: {{ order.id }}</u></h3>
+    <p>Hi {{ order.buyer.user.first_name }},</p>
+    <p>
+      Kindly see attached file. This is your Invoice for the fresh produce which
+      will be fulfilled today, {{ order.order_period.delivery_date|date:"M d, Y"}}
+    </p>
+    <b>
+      Your Payment Option:
+    </b>
+    <p class="nomargin">{{ order.payment_option.name }}</p>
+    <br />
+    {% if order.payment_option.name == "GCASH" %}
+      <b>
+        Payment Instructions:
+      </b>
+      <p class="nomargin">
+        You may transfer to our BPI Account using your Gcash Account. You may do
+        so using Gcash's 'Send to Bank' feature.
+      </p>
+      <br />
+      <u>BPI Savings Account</u>
+      <br />
+      <p class="nomargin">Aaron Franz L. David</p>
+      <p class="nomargin">2999-1899-22</p>
+      <br />
+      <img src="{{ request.scheme }}://{{ request.META.HTTP_HOST }}{% static 'core/img/bpi_qr.jpg' %}" />
+      <br />
+      <b>Kindly settle payments 1 banking day after our delivery.</b>
+      <br />
+      <b
+      >Please send an email with the proof of payment to
+      <a href="mailto:orders@bukidfresh.com" className="text-primary-dark"
+      >orders@bukidfresh.com.</a
+      ></b>
+      <br />
+      <br />
+    {% elif order.payment_option.name == "Bank Deposit" %}
+      <b>
+        Payment Instructions:
+      </b>
+      <p class="nomargin">
+        Please deposit to the following account:
+      </p>
+      <u>BPI Savings Account</u>
+      <br />
+      <p class="nomargin">Aaron Franz L. David</p>
+      <p class="nomargin">2999-1899-22</p>
+      <br />
+      <img src="{{ request.scheme }}://{{ request.META.HTTP_HOST }}{% static 'core/img/bpi_qr.jpg' %}" />
+      <br />
+      <b>Kindly settle payments 1 banking day after our delivery.</b>
+      <br />
+      <b
+        >Please send an email with the proof of payment to
+        <a href="mailto:orders@bukidfresh.com" className="text-primary-dark"
+          >orders@bukidfresh.com.</a
+      ></b>
+      <br />
+      <br />
+    {% endif %}
+
+    <p>
+      Should you have any concerns on our delivery, we'd love to hear from you
+      through this form:
+      <a href="https://forms.gle/L4pWUHtaUYZVHHRu8" target="_blank"
+        >https://forms.gle/L4pWUHtaUYZVHHRu8</a
+      >. You can also reach us at <a href="mailto:orders@bukidfresh.com" className="text-primary-dark">orders@bukidfresh.com.</a>
+    </p>
+    <br />
+    <br />
+    <b>Thank you!</b>
+  </body>
+</html>

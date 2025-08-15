@@ -1,0 +1,13 @@
+{% load account %}{% user_display user as user_display %}{% load i18n %}{% autoescape off %}{% blocktrans with site_name=current_site.name site_domain=current_site.domain %}
+Hello {{ user_display }}!
+
+Thank you for signing up at BukidFresh. Buying of fresh and nutritious produce, sourced straight from farmers, just got easier! Get your order delivered straight to your doorstep while skipping the long lines and avoiding heavy traffic.
+
+To be part of our farmer-loving, fresh produce delivering community, confirm your email by clicking on this link {{ activate_url }}
+
+Thank you and looking forward to serving your healthy dose of fresh produce!
+
+
+BukidFresh Team
+{% endblocktrans %}
+{% endautoescape %}

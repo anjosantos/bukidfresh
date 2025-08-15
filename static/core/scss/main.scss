@@ -1,0 +1,55 @@
+$bp-sm: 576px;
+$bp-md: 768px;
+$bp-lg: 992px;
+$bp-xlg: 1200px;
+
+$body-bg: white;
+
+$theme-colors: (
+  "primary": #CAF17C,
+  "primary-text": #7fad23,
+  "secondary": #e8e8e8,
+  "light": #dadada,
+  "primary-dark": #7EB415,
+  "danger": #ff6e6e,
+  "brown": #3B2626,
+  "brown-text": #bdabaa,
+  "gray": whitesmoke,
+  "gray-text": #b1b1b1
+);
+
+@import url('https://fonts.googleapis.com/css?family=Molengo&display=swap');
+
+body {
+  font-family: 'Gill Sans', 'Molengo', Helvetica, Arial, sans-serif;
+  letter-spacing: 1px;
+  color: map-get($theme-colors, "brown");
+}
+a, a:hover {
+  color: map-get($theme-colors, "primary-dark");
+}
+.bg-primary {
+  background-color: map-get($theme-colors, "primary") !important;
+}
+.btn-primary {
+  background-color: map-get($theme-colors, "primary");
+  border-color: map-get($theme-colors, "primary");
+  color: map-get($theme-colors, "primary-dark");
+
+  &:hover {
+    background-color: map-get($theme-colors, "primary-dark");
+    border-color: map-get($theme-colors, "primary-dark");
+    color: map-get($theme-colors, "primary");
+  }
+}
+.navbar {
+  .navbar-brand {
+    display: flex;
+    align-items: center;
+    color: map-get($theme-colors, "primary-dark");
+    img {
+      max-width: 35px;
+      margin-right: 10px;
+    }
+  }
+}

@@ -1,0 +1,228 @@
+{% load static %}
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+
+<head>
+    <!-- <meta charset="utf-8" /> -->
+    <meta http-equiv="Content-Type" content="text/html" charset=utf-8>
+    <title>Consolidate Report</title>
+    <style type="text/css">
+        body {
+            font-weight: 200;
+            font-size: 12px;
+        }
+
+        .header {
+            /* font-size: 20px;
+                font-weight: 100;
+                text-align: center;
+                color: #007cae; */
+        }
+
+        .title {
+            /* font-size: 16px;
+                font-weight: 100; */
+            /* text-align: right;*/
+            padding: 10px 20px 0px 0px;
+        }
+
+        .title_id {
+            /* font-size: 16px;
+                font-weight: 100; */
+            text-align: right;
+            padding: 10px 20px 0px 0px;
+        }
+
+        .title span {
+            color: #007cae;
+        }
+
+        .details {
+            /* padding: 10px 20px 0px 0px; */
+            text-align: left !important;
+            /*margin-left: 40%;*/
+        }
+
+        .hrItem {
+            border: none;
+            height: 1px;
+            /* Set the hr color */
+            color: #333;
+            /* old IE */
+            background-color: #fff;
+            /* Modern Browsers */
+        }
+
+        .items
+        {
+            border: 1px solid black;
+            padding: 10px 20px 0px 0px;
+        }
+
+        table.headt, tr.headt, td.headt {
+            /* border: 1px solid black; */
+            border-collapse: collapse;
+            padding-bottom: -1px;
+        }
+
+        table.itemt, tr.itemt, td.itemt {
+            border: 1px solid black;
+            padding: 5px 3px 0px 3px;
+            text-align: center;
+        }
+
+        th.itemt{
+            border: 1px solid black;
+            padding: 5px 1px 0px 1px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+
+<body>
+    <div class='wrapper'>
+        <div class='header'>
+
+            <p class='title'>
+                <b>BUKIDFRESH INC.</b><br>
+                PhilCox Building, 4F, 172 Salcedo,<br>
+                Legazpi Village, Makati, 1229 <br>
+                0927-818-5794<br><br>
+                <img src="https://{{ request.META.HTTP_HOST }}{% static 'core/img/pdf_logo.jpg' %}"
+                    style="width: 85px; height: 110px;" align="right" />
+            </p>
+
+            <p class="title_id">
+                <!-- <b>ID: {{ invoice_id }}</b><br> -->
+                <center>
+                    <b style="font-size: 16px;">CONSOLIDATED ORDERS REPORT</b>
+                </center>
+            </p>
+        </div>
+        <br>
+        <div>
+            <div>
+                <table class="headt">
+                    <tr>
+                        <td width="15%" style="padding-right: -15px;"><p>For Delivery Date:</p></td>
+                        <td align="center" width="16%"style="border-bottom: 1px solid black;">{{ date }}</td>
+                        <td width="3%"></td>
+                        <td width="15%" style="padding-right: -15px;"><p>No. of Customers:</p></td>
+                        <td align="center" width="16%"style="border-bottom: 1px solid black;">{{ count }}</td>
+                        <td width="3%"></td>
+                        <td width="15%" style="padding-right: -15px;"><p>Total weight (KG):</p></td>
+                        <td align="center" width="16%"style="border-bottom: 1px solid black;">{{ total_wt }}</td>
+                    </tr>
+                    <tr></tr>
+                    <tr>
+                        <td width="25%" style="padding-right: -15px;"><p>Customer's orders weight:</p></td>
+                        <td align="center" width="16%"style="border-bottom: 1px solid black;">{{ total_cust_wt }}</td>
+                        <td width="3%"></td>
+                        <td width="25%" style="padding-right: -15px;"><p>Business's orders weight:</p></td>
+                        <td align="center" width="16%"style="border-bottom: 1px solid black;">{{ total_buss_wt }}</td>
+                    </tr>
+                </table>
+                <!-- <hr class='hrItem' /> -->
+                <br>
+                <table class="itemt">
+                    <tr>
+                        <td width="40%" align="center"><b>SKU</b></tdwidth>
+                        <td width="20%"align="center"><b>Type</b></td>
+                        <td width="20%"align="center"><b>Quantity</b></td>
+                        <td width="20%"align="center"><b>PO Weight (grams)</b></td>
+                    </tr>
+                    {% for order in orders %}
+                    <tr>
+                        <td>{{ order.0 }} </td>
+                        <td>{{ order.1 }} </td>
+                        <td align="right">{{ order.2 }}</td>
+                        <td align="right">{{ order.3 }}</td>
+                    </tr>
+                    {% endfor %}
+                    <tfoot>
+                        <td align="right" colspan="2"><b>Totals:</b></td>
+                        <td align="right"><b>{{ total_qty }}</b></td>
+                        <td align="right"><b>{{ total_wt }}</b></td">
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+
+        </div>
+
+        {% for source in sources %}
+        <p style="page-break-before: always"></p>
+
+        <div class='header'>
+
+            <p class='title'>
+                <b>BUKIDFRESH INC.</b><br>
+                PhilCox Building, 4F, 172 Salcedo,<br>
+                Legazpi Village, Makati, 1229 <br>
+                0927-818-5794<br><br>
+                <img src="https://{{ request.META.HTTP_HOST }}{% static 'core/img/pdf_logo.jpg' %}"
+                    style="width: 85px; height: 110px;" align="right" />
+            </p>
+
+            <p class="title_id">
+                <!-- <b>ID: {{ invoice_id }}</b><br> -->
+                <center>
+                    <b style="font-size: 16px;">PURCHASE ORDER</b>
+                </center>
+            </p>
+        </div>
+        <br>
+        <div>
+            <div>
+                <table class="headt">
+                    <tr>
+                        <td width="15%" style="padding-right: -15px;"><p>For Delivery Date:</p></td>
+                        <td align="left" width="16%"style="border-bottom: 1px solid black;">{{ date }}</td>
+                    </tr>
+                    <tr><td>&nbsp;</td></tr>
+                    <tr>
+                        <td width="15%" style="padding-right: -15px;"><p>Vendor name:</p></td>
+                        <td align="left" width="40%"style="border-bottom: 1px solid black;">{{ source.0 }}</td>
+                        <td width="3%"></td>
+                    </tr>
+                </table>
+                <!-- <hr class='hrItem' /> -->
+                <br>
+                <table class="itemt">
+                    <tr>
+                        <td width="20%" align="center"><b>SKU</b></tdwidth>
+                        <td width="20%"align="center"><b>Type</b></td>
+                        <td width="20%"align="center"><b>Quantity</b></td>
+                        <td width="20%"align="center"><b>PO Weight (grams)</b></td>
+                        <td width="20%"align="center"><b>Actual Weight (grams)</b></td>
+                    </tr>   
+                    {% for order in orders %}
+                    {% if order.5 == source.0 %}
+                    <tr>
+                        <td>{{ order.0 }} </td>
+                        <td>{{ order.1 }} </td>
+                        <td align="right">{{ order.2 }}</td>
+                        <td align="right">{{ order.3 }}</td">
+                        <td align="right">{{ order.4 }}</td">
+                    </tr>
+                    {% endif %}
+                    {% endfor %}
+                    <tfoot>
+                        <td align="right" colspan="2"><b>Totals:</b></td>
+                        <td align="right"><b>{{ source.1 }}</b></td>
+                        <td align="right"><b>{{ source.2 }}</b></td">
+                        <td align="right"><b>{{ source.3 }}</b></td">
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+
+        </div>
+        {% endfor %}
+    </div>
+</body>
+
+</html>
